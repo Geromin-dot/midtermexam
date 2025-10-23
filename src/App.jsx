@@ -1,98 +1,61 @@
 import React, { useState } from "react";
 import "./App.css";
 
-export default function App() {
-  const [expression, setExpression] = useState("0");
-
-  const handleOne = () => {
-    setExpression("Being On Time");
-  };
-
-  const handleTwo = () => {
-    setExpression("Making An Effort");
-  };
-
-  const handleThree = () => {
-    setExpression("Being High Energy");
-  };
-
-  const handleFour = () => {
-    setExpression("Having A Positive Attitude");
-  };
-
-    const handleFive = () => {
-    setExpression("Being Passionate");
-  };
-
-  const handleSix = () => {
-    setExpression("Using Good Body Language");
-  };
-
-  const handleSeven = () => {
-    setExpression("Being Coachable");
-  };
-
-  const handleEight = () => {
-    setExpression("Doing A Little Extra");
-  };
-
-  const handleNine = () => {
-    setExpression("Being Prepared");
-  };
-
-  const handleZero = () => {
-    setExpression("Having A Strong Work Ethic");
-  };
-
-  const handleName = () => {
-    setExpression("GEROMIN ROSHAN MANESE");
-  };
-
-
-  const handleSubj = () => {
-    setExpression("C-PCIT9");
-  };
-
+// Display Component Function
+function Display({ value }) {
   return (
-    <div>
-      {/* Title outside calculator */}
-      <h1 className="title">Geromin Roshan Manese - IT3B</h1>
-
-      {/* Calculator box */}
-      <div className="container">
-        <div className="display">
-          <div className="screen">{expression}</div>
-        </div>
-
-        <div className="keypad">
-          {/* First row */}
-          <button className="button" onClick={() => handleSeven("7")}>7</button>
-          <button className="button" onClick={() => handleEight("8")}>8</button>
-          <button className="button" onClick={() => handleNine("9")}>9</button>
-
-          {/* Second row */}
-          <button className="button" onClick={() => handleFour("4")}>4</button>
-          <button className="button" onClick={() => handleFive("5")}>5</button>
-          <button className="button" onClick={() => handleSix("6")}>6</button>
-
-          {/* Third row */}
-          <button className="button" onClick={() => handleOne("1")}>1</button>
-          <button className="button" onClick={() => handleTwo("2")}>2</button>
-          <button className="button" onClick={() => handleThree("3")}>3</button>
-
-          {/* Fourth row */}
-          <button className="button" onClick={() => handleZero("0")}>0</button>
-
-          {/* Name button */}
-          <button className="button name-button" onClick={handleName}>
-            NAME
-          </button>
-          <button className="button name-button" onClick={handleSubj}>
-            SUBJ
-          </button>
-        </div>
-      </div>
-    </div>
+    <input
+      className="display"
+      type="text"
+      value={value}
+      disabled
+    />
   );
 }
 
+// Button Component Function
+function Button({ label, className = "", onClick }) {
+  return (
+    <button className={className} onClick={onClick}>
+      {label}
+    </button>
+  );
+}
+
+export default function App() {
+  const [displayValue, setDisplayValue] = useState("");
+
+  const handleClick = (value) => {
+    setDisplayValue(value);
+  };
+
+return (
+  <div className="container">
+    <div className="calculator">
+      <h1 className="header">GEROMIN ROSHAN MANESE - IT3B</h1>
+      <h2 className="subheader">10 Things That Require Zero Talent</h2>
+
+      <Display value={displayValue} />
+
+      <div className="buttons">
+
+        <Button label="7" onClick={() => handleClick("Being Coachable")} />
+        <Button label="8" onClick={() => handleClick("Doing A Little Extra")} />
+        <Button label="9" onClick={() => handleClick("Being Prepared")} />
+
+        <Button label="4" onClick={() => handleClick("Having A Positive Attitude")} />
+        <Button label="5" onClick={() => handleClick("Being Passionate")} />
+        <Button label="6" onClick={() => handleClick("Using Good Body Language")} />
+
+        <Button label="1" onClick={() => handleClick("Being On Time")} />
+        <Button label="2" onClick={() => handleClick("Making An Effort")} />
+        <Button label="3" onClick={() => handleClick("Being High Energy")} />
+
+        <Button label="NAME" onClick={() => handleClick("GEROMIN ROSHAN MANESE")} />
+        <Button label="0" onClick={() => handleClick("Having A Strong Work Ethic")} />
+        <Button label="SUBJ" onClick={() => handleClick("C-PCIT9")} />
+      </div>
+    </div>
+  </div>
+);
+}
